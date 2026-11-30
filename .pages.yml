@@ -1,0 +1,61 @@
+media:
+  input: assets/uploads
+  output: assets/uploads
+  extensions: [jpg, jpeg, png, gif, webp, avif]
+  rename: random
+
+content:
+  - name: gallery
+    label: 画廊
+    type: file
+    path: data/gallery.json
+    fields:
+      - name: items
+        label: 图画
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{title}"
+        fields:
+          - name: title
+            label: 作品名
+            type: string
+            required: true
+          - name: src
+            label: 图片
+            type: image
+            required: true
+          - name: caption
+            label: 图注
+            type: text
+          - name: issue
+            label: 投稿编号
+            type: number
+            hidden: true
+
+  - name: journal
+    label: 冒险日志
+    type: file
+    path: data/journal.json
+    fields:
+      - name: entries
+        label: 日志条目
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{title}"
+        fields:
+          - name: title
+            label: 标题
+            type: string
+            required: true
+          - name: text
+            label: 正文
+            type: text
+            required: true
+          - name: issue
+            label: 投稿编号
+            type: number
+            hidden: true

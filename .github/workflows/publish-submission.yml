@@ -1,0 +1,56 @@
+name: 公开投稿
+"on":
+  issues:
+    types: [opened]
+permissions: {}
+jobs:
+  publish:
+    if: startsWith(github.event.issue.title, '[画廊]') || startsWith(github.event.issue.title, '[日志]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      issues: write
+      pages: write
+    env:
+      ISSUE_NUMBER: ${{ github.event.issue.number }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: main
+      - name: 准备图片解码器
+        if: startsWith(github.event.issue.title, '[画廊]')
+        run: |
+          if ! /usr/bin/python3 -c 'from PIL import Image, ImageOps'; then
+            sudo apt-get update -qq
+            sudo apt-get install --no-install-recommends -y python3-pil
+          fi
+      - name: 校验并提交投稿
+        id: entry
+        run: /usr/bin/python3 .github/scripts/publish_submission.py
+      - name: 通知投稿人检查输入
+        if: steps.entry.outputs.result == 'invalid'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REASON: ${{ steps.entry.outputs.reason }}
+        run: gh issue comment "$ISSUE_NUMBER" --body "本次投稿未发布。$REASON 请修正后重新填写投稿表单。"
+      - name: 请求更新 GitHub Pages
+        if: steps.entry.outputs.result == 'published'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          response="$RUNNER_TEMP/submission-pages-response"
+          gh api --method POST --include "repos/$GITHUB_REPOSITORY/pages/builds" > "$response"
+          head -n 1 "$response" | grep -Eq '^HTTP/[0-9.]+ 201([[:space:]]|$)'
+      - name: 确认发布
+        if: steps.entry.outputs.result == 'published'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh issue close "$ISSUE_NUMBER" --comment "投稿已写入仓库，网站发布任务已获受理。部署结束后可在[旅团图志](https://herbmastert.github.io/crazymage/)查看。"
+      - name: 提示维护者重试
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh issue comment "$ISSUE_NUMBER" --body "自动发布遇到问题。维护者可检查[本次运行](https://github.com/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID)并重新运行。重复运行会沿用已保存的投稿。"

@@ -1,0 +1,20 @@
+name: 发布图画
+description: 把一幅插画和说明发布到《旅团图志》画廊。
+title: "[画廊] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        在上方的「[画廊]」后输入作品标题。提交后，系统会自动将图画写入仓库并更新公开网站。
+  - type: textarea
+    id: art
+    attributes:
+      label: 图画附件
+      description: 拖入一张 JPG、PNG、WebP 或 GIF 图片，待上传完成后提交。最多 10 MB、2400 万像素。动图将展示首帧。
+    validations:
+      required: true
+  - type: textarea
+    id: caption
+    attributes:
+      label: 图画说明
+      description: 可选，可填写作品背景或署名（最多 1000 字）。

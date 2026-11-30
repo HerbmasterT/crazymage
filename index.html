@@ -63,24 +63,26 @@
     </section>
     <section class="wrap collection" id="gallery" hidden aria-labelledby="gallery-title">
       <div class="section-top"><div><div class="eyebrow">SCENE ILLUSTRATIONS</div><h1 id="gallery-title">画廊</h1></div>
-        <button type="button" id="upload-art" class="ink-button"><svg class="ico"><use href="#i-upload"/></svg>上传图画</button>
+        <a id="upload-art" class="ink-button" href="https://github.com/HerbmasterT/crazymage/issues/new?template=gallery.yml"><svg class="ico" aria-hidden="true"><use href="#i-upload"/></svg>投稿图画</a>
       </div>
-      <p class="section-note">设定集末尾的两幅场景插画。你添加的图画保存在当前浏览器中。</p>
-      <input hidden id="art-files" type="file" accept="image/png,image/jpeg,image/webp,image/gif,image/avif" multiple>
+      <p class="section-note">登录 GitHub 即可投稿。发布完成后，所有访客都能在这里看到新图。</p>
       <p id="gallery-status" role="status"></p>
       <div id="gallery-grid"></div>
     </section>
     <section class="wrap collection" id="journal" hidden aria-labelledby="journal-title">
       <div class="section-top"><div><div class="eyebrow">ADVENTURE JOURNAL</div><h1 id="journal-title">冒险日志</h1></div>
-        <button id="edit-journal" type="button" class="ink-button"><svg class="ico"><use href="#i-quill"/></svg>编辑日志</button>
+        <a id="edit-journal" class="ink-button" href="https://github.com/HerbmasterT/crazymage/issues/new?template=journal.yml"><svg class="ico" aria-hidden="true"><use href="#i-quill"/></svg>写一篇日志</a>
       </div>
-      <p class="section-note">输入密码可续写这份手记。修改保存在当前浏览器中。</p>
-      <article class="parchment"><div class="scroll-line" aria-hidden="true">✦</div><p id="journal-text"></p><div class="scroll-line" aria-hidden="true">✦</div></article>
+      <p class="section-note">每位冒险者都可以留下一篇手记。登录 GitHub 投稿，发布后会出现在这张羊皮卷上。</p>
+      <article class="parchment"><div class="scroll-line" aria-hidden="true">✦</div><div id="journal-text" aria-label="公开日志"></div><div class="scroll-line" aria-hidden="true">✦</div></article>
       <p id="journal-status" role="status"></p>
     </section>
     <noscript><p class="wrap">请开启 JavaScript 以翻阅人物设定、画廊与冒险日志。</p></noscript>
   </main>
-  <footer><div class="wrap foot-inner"><span class="foot-brand"><img src="compass.svg" alt="" width="23" height="23">旅团图志</span><span>龙与地下城 · 八职业角色设定集</span></div></footer>
+  <footer><div class="wrap foot-inner"><span class="foot-brand"><img src="compass.svg" alt="" width="23" height="23">旅团图志</span><a href="https://app.pagescms.org/">编辑后台 · Pages CMS</a></div></footer>
+  <dialog class="art-lightbox" id="art-lightbox" aria-labelledby="archive-image-caption">
+    <figure><img alt=""><figcaption><span id="archive-image-caption"></span><button type="button" autofocus>关闭</button></figcaption></figure>
+  </dialog>
   <dialog id="character-dialog" aria-labelledby="character-name">
     <div class="detail-top"><span class="eyebrow" id="detail-page"></span><button type="button" class="icon-btn" id="detail-close" aria-label="关闭角色设定"><svg class="ico"><use href="#i-close"/></svg></button></div>
     <div id="character-detail"></div>

@@ -1,31 +1,27 @@
 # 旅团图志
 
-解压后，双击 `index.html` 即可在现代浏览器中翻阅。请保留同目录的脚本、样式和 `assets` 图片文件夹。
+翻阅八位冒险者的角色设定、场景插画和旅团日志。[打开网站](https://herbmastert.github.io/crazymage/)
 
-## 发布到 GitHub Pages
+## 发布新图和日志
 
-1. 解压网站包，将里面的文件和 `assets` 文件夹一起上传到 GitHub 仓库的 `main` 分支根目录。打开仓库时应能直接看到 `index.html`。
-2. 打开仓库的 **Settings → Pages**，在 **Build and deployment** 下选择 **Deploy from a branch**。
-3. 选择 **main** 和 **/(root)**，点击 **Save**。部署完成后，在 Pages 设置页打开站点链接。
+任何拥有 GitHub 账号的访客都可以投稿，无需邀请。打开网站的「画廊」或「冒险日志」，点击发布按钮，登录 GitHub 后填写表单并提交。图画可在表单的图片栏中拖入或粘贴。
 
-站内图片均使用相对路径，支持形如 `https://用户名.github.io/仓库名/` 的项目站点。公共访客无法读取你电脑上的 `E:\dnd`，他们会从仓库加载随站打包的图片。[GitHub Pages 发布源说明](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
+每篇日志都是独立条目。自动发布程序会处理投稿，将有效的条目写入发布分支，并通知 GitHub Pages 更新。发布完成后，所有访客刷新网站即可看到。每次提交的处理结果可在对应的 GitHub Issue 中查看。
 
-## 网站内容
+- [发布一幅图画](https://github.com/HerbmasterT/crazymage/issues/new?template=gallery.yml)
+- [发布一篇日志](https://github.com/HerbmasterT/crazymage/issues/new?template=journal.yml)
 
-- **冒险小队**展示设定集前八页。点击人物卡可以阅读设定文字，打开完整原页可放大查看正背面、动作与原稿对照。
-- **画廊**依次展示第九页《弦召红龙》和第十页《炉边碰杯》的场景原画。点击插画可放大，点击“上传图画”可将本机图片加入自己的图库。
-- **冒险日志**初始为“待上传”。点击“编辑日志”，输入临时密码 `123456`，即可修改并保存羊皮卷上的文字。
+## 用 Pages CMS 管理已发布内容
 
-## 本地修改与公开更新
+仓库所有者首次使用时，通过 GitHub 登录 Pages CMS，安装其 GitHub App，选择授权 `HerbmasterT/crazymage`。在 Pages CMS 中打开该仓库的 `main` 分支，即可整理画廊和日志。CMS 会读取根目录下的 `.pages.yml`，每次保存都会提交到仓库。普通访客使用上方投稿入口即可。[进入 Pages CMS](https://app.pagescms.org/) · [首次连接说明](https://pagescms.org/docs/quick-start/)
 
-网页中的上传和编辑只保存在当前浏览器、当前站点下。其他访客仍看到仓库中发布的版本。清除网站数据会清除本地修改，隐私模式或存储权限也会影响保存。要验证正式站点的保存效果，请用同一浏览器访问同一个 Pages 地址。
+## 内容存放位置
 
-要公开一幅新画，将文件加入 `assets/`，再在 `content.js` 的 `gallery` 列表末尾添加包含 `title` 和相对路径 `src` 的条目。要发布公共日志，可在 `content.js` 的最后另起一行设置默认正文，例如：
+| 内容 | 仓库位置 |
+| --- | --- |
+| 原设定集八位人物与两幅场景原画 | `content.js`、`assets/` |
+| 公开画廊新增条目及图片 | `data/gallery.json`、`assets/uploads/` |
+| 公开冒险日志 | `data/journal.json` |
+| 投稿表单及发布程序 | `.github/` |
 
-```js
-window.ARCHIVE.journal = "旅团的第一篇日志";
-```
-
-把修改提交到发布分支，完成部署后，新访客即可看到更新。已有本地日志的浏览器会优先显示自己的版本。
-
-临时密码写在浏览器可读取的 `collections.js` 中，仅用于减少误编辑。任何人都可以查看或绕过这个前端检查。若需要由获授权的成员共同修改公开内容，需另接服务端身份验证与存储。
+此站使用 GitHub Pages 从 `main` 分支的根目录发布。公开投稿需要开启 Issues 和 GitHub Actions。网页从同一站点加载公开数据，以便每位访客看到相同内容。旧版浏览器本地保存的内容仍属个人草稿，需要自行选择提交后才会公开。

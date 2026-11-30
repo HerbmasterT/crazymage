@@ -75,7 +75,7 @@ nav a:hover { color: #8d6730; }
 .card-arrow .ico { width: 14px; }
 .collection { padding-block: 58px 70px; min-height: 70vh; }
 .collection .section-top { padding-bottom: 17px; border-bottom: 1px solid var(--line); margin-bottom: 15px; }
-.ink-button, .sheet-link { border: 1px solid #294434; background: #314b3b; color: #fff8e7; }
+.ink-button, .sheet-link { border: 1px solid #294434; background: #314b3b; color: #fff8e7; text-decoration: none; }
 .ink-button:hover, .sheet-link:hover { background: #213b2c; }
 .section-note, [role="status"] { color: var(--muted); font-size: 14px; }
 .section-note { margin: 0 0 25px; }
@@ -92,6 +92,18 @@ nav a:hover { color: #8d6730; }
 .scroll-line { display: flex; align-items: center; gap: 11px; color: #91723d; font-size: 13px; }
 .scroll-line::before,.scroll-line::after { content: ""; flex: 1; height: 1px; background: #ab8b5557; }
 #journal-text { white-space: pre-wrap; overflow-wrap: anywhere; flex: 1; margin-block: 22px; font: 19px/2 var(--serif); }
+.journal-entry + .journal-entry { border-top: 1px solid #ae8e5780; margin-top: 1.6rem; padding-top: 1.4rem; }
+.journal-entry h2 { font: 600 1.2em/1.5 var(--serif); margin: 0 0 .6em; letter-spacing: .04em; }
+.journal-entry p { margin: 0; }
+.local-drafts { font-size: 14px; margin-top: 24px; color: var(--muted); padding: .7em 1em; border: 1px solid var(--line); }
+.local-drafts summary { cursor: pointer; }
+.local-drafts p { white-space: pre-wrap; overflow-wrap: anywhere; }
+.local-drafts ul { margin: .7em 0; padding-inline-start: 1.5em; }
+.art-lightbox { padding: 0; border: 1px solid #a99670; border-radius: 4px; width: max-content; max-width: calc(100% - 1.5rem); max-height: 90dvh; background: #211f1a; color: #faf2df; }
+.art-lightbox figure { margin: 0; }
+.art-lightbox img { display: block; margin: auto; max-width: 100%; max-height: calc(88dvh - 5rem); object-fit: contain; }
+.art-lightbox figcaption { display: flex; align-items: center; gap: 1rem; justify-content: space-between; padding: .5rem .7rem .5rem 1rem; overflow-wrap: anywhere; }
+.art-lightbox button { flex: none; padding: .45rem 1rem; color: #faf2df; background: #332f26; border: 1px solid #897a61; border-radius: 2px; }
 footer { background: #efebdf; color: #666250; border-top: 1px solid var(--line); }
 .foot-inner { padding-block: 17px; display: flex; justify-content: space-between; align-items: center; gap: 15px; font-size: 12px; }
 .foot-brand { gap: 8px; font: 600 15px var(--serif); letter-spacing: .1em; }
