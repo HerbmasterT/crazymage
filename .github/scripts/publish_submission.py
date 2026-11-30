@@ -1,4 +1,4 @@
-"""Append a GitHub issue form to the public archive in a single Git commit."""
+"""Apply a public submission to the archive in a single Git commit."""
 
 import io
 import json
@@ -10,6 +10,7 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
+import uuid
 from pathlib import Path
 
 
@@ -78,10 +79,35 @@ def convert_image(data):
 
 
 def parse_form(issue):
+    body = (issue.get("body") or "").replace("\r\n", "\n").strip()
+    heading, _, field = body.partition("\n")
+    task_actions = {
+        "### 完成任务编号": "done",
+        "### 重开任务编号": "pending",
+        "### 删除任务编号": "delete",
+    }
+    if heading in task_actions:
+        task_id = field.strip().lower()
+        try:
+            valid_id = str(uuid.UUID(task_id)) == task_id
+        except ValueError:
+            valid_id = False
+        if not valid_id:
+            raise InvalidSubmission("任务编号无效。请从网站上目标任务的操作按钮重新打开表单。")
+        return "tasks", {"action": task_actions[heading], "id": task_id}, None
+
+    if heading == "### 任务内容":
+        title = issue["title"].strip()
+        text = field.strip()
+        if not 1 <= len(title) <= 100:
+            raise InvalidSubmission("任务标题需填写 1 至 100 字。")
+        if not text or text == "_No response_" or len(text) > 20_000:
+            raise InvalidSubmission("任务内容需填写 1 至 20000 字。")
+        return "tasks", {"action": "create", "title": title, "text": text}, None
+
     title = re.sub(r"^\[(?:日志|画廊)\]\s*", "", issue["title"].strip()).strip()
     if not 1 <= len(title) <= 100:
         raise InvalidSubmission("请填写 1 至 100 字的标题。")
-    body = (issue.get("body") or "").replace("\r\n", "\n").strip()
     heading = "### 日志正文\n"
     if body.startswith(heading):
         text = body[len(heading):].strip()
@@ -90,7 +116,7 @@ def parse_form(issue):
         return "journal", {"title": title, "text": text}, None
 
     if not body.startswith("### 图画附件\n"):
-        raise InvalidSubmission("请使用日志或画廊投稿表单。")
+        raise InvalidSubmission("请从网站对应栏目的操作按钮打开投稿表单。")
     attachment, _, caption = body.partition("\n### 图画说明\n")
     matches = ATTACHMENT.findall(attachment)
     if len(set(matches)) != 1:
@@ -107,6 +133,28 @@ def git(*args, check=True):
     return subprocess.run(["git", *args], check=check, timeout=45)
 
 
+def apply_task(tasks, entry, issue_number):
+    action = entry["action"]
+    if action == "create":
+        issue_url = f"https://github.com/HerbmasterT/crazymage/issues/{issue_number}"
+        task_id = str(uuid.uuid5(uuid.NAMESPACE_URL, issue_url))
+        if any(task["id"] == task_id for task in tasks):
+            raise RuntimeError("任务编号已占用，请维护者核对。")
+        tasks.append({"id": task_id, "title": entry["title"], "text": entry["text"], "status": "pending"})
+        return
+
+    for index, task in enumerate(tasks):
+        if task["id"].lower() != entry["id"]:
+            continue
+        if action == "delete":
+            del tasks[index]
+        else:
+            task["status"] = action
+        return
+    if action != "delete":
+        raise InvalidSubmission("此任务已不存在，请刷新任务列表。")
+
+
 def publish(issue, issue_number):
     receipt = Path(".github/published", f"{issue_number}.txt")
     submission = None
@@ -120,12 +168,10 @@ def publish(issue, issue_number):
         if submission is None:
             kind, entry, url = parse_form(issue)
             image = get_image(url) if url else None
-            entry["issue"] = issue_number
             submission = kind, entry, image
         kind, entry, image = submission
         public_data = Path("data", kind + ".json")
         content = json.loads(public_data.read_text(encoding="utf-8"))
-        key = "items" if kind == "gallery" else "entries"
         paths = [str(public_data), str(receipt)]
         if image is not None:
             destination = Path("assets/uploads", f"issue-{issue_number}.webp")
@@ -135,7 +181,12 @@ def publish(issue, issue_number):
             destination.write_bytes(image)
             entry["src"] = destination.as_posix()
             paths.append(str(destination))
-        content[key].append(entry)
+        if kind == "tasks":
+            apply_task(content["tasks"], entry, issue_number)
+        else:
+            entry["issue"] = issue_number
+            key = "items" if kind == "gallery" else "entries"
+            content[key].append(entry)
         public_data.write_text(json.dumps(content, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         receipt.parent.mkdir(parents=True, exist_ok=True)
         receipt.write_text(kind + "\n", encoding="ascii")

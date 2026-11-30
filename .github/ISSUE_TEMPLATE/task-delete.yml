@@ -1,0 +1,14 @@
+name: 删除任务
+description: 从公开任务栏中移除指定的任务。
+title: "删除任务"
+body:
+  - type: markdown
+    attributes:
+      value: 提交即确认删除这项公开任务。网站更新后，所有访客的任务列表都会移除该条目。
+  - type: input
+    id: task_id
+    attributes:
+      label: 删除任务编号
+      description: 从网站的任务条目进入时会自动填写。请核对上方任务标题后提交。
+    validations:
+      required: true

@@ -30,7 +30,8 @@ jobs:
           fi
           posts=$(jq -c '[.[] | select(.pull_request == null)
             | ((.body // "") | split("\n")[0] | rtrimstr("\r")) as $heading
-            | select($heading == "### 日志正文" or $heading == "### 图画附件")
+            | select(["### 日志正文", "### 图画附件", "### 任务内容", "### 完成任务编号",
+                "### 重开任务编号", "### 删除任务编号"] | index($heading) != null)
             | {number, image: ($heading == "### 图画附件")}]
             | sort_by(.number) | .[:256]' "$RUNNER_TEMP/forms.json")
           echo "posts=$posts" >> "$GITHUB_OUTPUT"
@@ -91,7 +92,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh issue close "$ISSUE_NUMBER" --comment "投稿已写入仓库，网站发布任务已获受理。部署结束后可在[旅团图志](https://herbmastert.github.io/crazymage/)查看。"
+          gh issue close "$ISSUE_NUMBER" --comment "本次操作已处理，网站更新已排队。部署结束后可在[旅团图志](https://herbmastert.github.io/crazymage/)查看。"
       - name: 提示维护者重试
         if: failure()
         env:

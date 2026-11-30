@@ -4,12 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#233a31">
-  <meta name="description" content="翻阅《旅团图志》的八职业角色设定、场景插画与冒险日志。">
+  <meta name="description" content="翻阅《旅团图志》的八职业角色设定、场景插画与冒险日志，查看旅团任务。">
   <title>旅团图志 · 冒险小队</title>
   <link rel="icon" href="compass.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
   <script defer src="content.js"></script>
   <script defer src="collections.js"></script>
+  <script defer src="tasks.js"></script>
   <script defer src="archive.js"></script>
 </head>
 <body>
@@ -23,6 +24,8 @@
     <symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
     <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 15v5h16v-5"/></symbol>
     <symbol id="i-quill" viewBox="0 0 24 24"><path d="m3 21 12-12M6 17c-1-8 4-14 15-14-1 9-7 15-15 14Z"/></symbol>
+    <symbol id="i-tasks" viewBox="0 0 24 24"><path d="M8 5H5v16h14V5h-3"/><rect x="8" y="3" width="8" height="4" rx="1"/><path d="m8 13 3 3 5-6"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></symbol>
   </svg>
   <header class="masthead">
     <div class="wrap mast-inner">
@@ -31,6 +34,7 @@
         <a href="#party" data-view="party" aria-current="page"><svg class="ico"><use href="#i-party"/></svg>冒险小队</a>
         <a href="#gallery" data-view="gallery"><svg class="ico"><use href="#i-gallery"/></svg>画廊</a>
         <a href="#journal" data-view="journal"><svg class="ico"><use href="#i-book"/></svg>冒险日志</a>
+        <a href="#tasks" data-view="tasks"><svg class="ico" aria-hidden="true"><use href="#i-tasks"/></svg>任务</a>
       </nav>
     </div>
   </header>
@@ -77,7 +81,32 @@
       <article class="parchment"><div class="scroll-line" aria-hidden="true">✦</div><div id="journal-text" aria-label="公开日志"></div><div class="scroll-line" aria-hidden="true">✦</div></article>
       <p id="journal-status" role="status"></p>
     </section>
-    <noscript><p class="wrap">请开启 JavaScript 以翻阅人物设定、画廊与冒险日志。</p></noscript>
+    <section class="wrap collection" id="tasks" hidden aria-labelledby="tasks-title">
+      <div class="section-top"><div><div class="eyebrow">QUEST LOG</div><h1 id="tasks-title">任务</h1></div>
+        <a class="ink-button" href="https://github.com/HerbmasterT/crazymage/issues/new?template=task-new.yml"><svg class="ico" aria-hidden="true"><use href="#i-quill"/></svg>新增任务</a>
+      </div>
+      <p class="section-note">登录 GitHub 即可发布任务、更新状态或删除条目。提交并发布后，全队可见。</p>
+      <div class="task-toolbar" id="task-toolbar" hidden>
+        <div class="filters" role="group" aria-label="按任务状态筛选">
+          <button type="button" data-task-filter="all" aria-pressed="true">全部 <span>0</span></button>
+          <button type="button" data-task-filter="pending" aria-pressed="false">待完成 <span>0</span></button>
+          <button type="button" data-task-filter="done" aria-pressed="false">已完成 <span>0</span></button>
+        </div>
+        <label class="task-search"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg>
+          <input id="task-search" type="search" aria-label="搜索任务标题或内容" placeholder="搜索标题或任务内容" autocomplete="off">
+        </label>
+      </div>
+      <p id="task-status" role="status"></p>
+      <div id="task-list" role="region" aria-label="任务列表"></div>
+      <template id="task-card-template">
+        <article class="task-card">
+          <header><h2></h2><span class="task-badge"></span></header>
+          <p class="task-body"></p>
+          <div class="task-actions"><a class="task-toggle"></a><a class="task-delete">删除任务</a></div>
+        </article>
+      </template>
+    </section>
+    <noscript><p class="wrap">请开启 JavaScript 以翻阅人物设定、画廊、冒险日志与任务。</p></noscript>
   </main>
   <footer><div class="wrap foot-inner"><span class="foot-brand"><img src="compass.svg" alt="" width="23" height="23">旅团图志</span><a href="https://app.pagescms.org/">编辑后台 · Pages CMS</a></div></footer>
   <dialog class="art-lightbox" id="art-lightbox" aria-labelledby="archive-image-caption">

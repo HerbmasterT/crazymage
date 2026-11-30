@@ -1,6 +1,6 @@
 # 旅团图志
 
-翻阅八位冒险者的角色设定、场景插画和旅团日志。[打开网站](https://herbmastert.github.io/crazymage/)
+翻阅八位冒险者的角色设定、场景插画、旅团日志和小队任务。[打开网站](https://herbmastert.github.io/crazymage/)
 
 ## 发布新图和日志
 
@@ -10,6 +10,12 @@
 
 - [发布一幅图画](https://github.com/HerbmasterT/crazymage/issues/new?template=gallery.yml)
 - [发布一篇日志](https://github.com/HerbmasterT/crazymage/issues/new?template=journal.yml)
+
+## 使用任务栏
+
+打开「任务」可以按「全部」「待完成」或「已完成」查看。输入关键词会同时搜索任务标题和内容，并保留当前状态筛选。[进入任务栏](https://herbmastert.github.io/crazymage/#tasks)
+
+登录 GitHub 后，任何访客都可以新建任务、切换任务状态或删除任务。新建时填写标题与任务内容，发布后的初始状态为「待完成」。要修改已有任务，请从对应条目进入操作表单，保留预填的任务编号并提交。更新发布后，所有访客都能看到变更。同名任务各有独立编号。
 
 ## 用 Pages CMS 管理已发布内容
 
@@ -22,6 +28,7 @@
 | 原设定集八位人物与两幅场景原画 | `content.js`、`assets/` |
 | 公开画廊新增条目及图片 | `data/gallery.json`、`assets/uploads/` |
 | 公开冒险日志 | `data/journal.json` |
+| 任务标题、内容、状态与编号 | `data/tasks.json` |
 | 投稿表单及发布程序 | `.github/` |
 
 此站使用 GitHub Pages 从 `main` 分支的根目录发布。公开投稿需要开启 Issues 和 GitHub Actions。网页从同一站点加载公开数据，以便每位访客看到相同内容。旧版浏览器本地保存的内容仍属个人草稿，需要自行选择提交后才会公开。

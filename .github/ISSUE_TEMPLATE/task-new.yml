@@ -1,0 +1,13 @@
+name: 新增任务
+description: 在旅团任务栏发布一项待完成的任务。
+body:
+  - type: markdown
+    attributes:
+      value: 在标题栏填写任务名称。提交后，任务将以「待完成」状态公开显示。
+  - type: textarea
+    id: task_text
+    attributes:
+      label: 任务内容
+      description: 填写目标或具体要求，可分段，最多 20000 字。
+    validations:
+      required: true

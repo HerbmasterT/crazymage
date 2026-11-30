@@ -1,0 +1,11 @@
+name: 将任务标记为已完成
+description: 通过任务编号将一项任务标记为已完成。
+title: "将任务标记为已完成"
+body:
+  - type: input
+    id: task_id
+    attributes:
+      label: 完成任务编号
+      description: 从网站的任务条目进入时会自动填写。提交后，所有人都能看到新的状态。
+    validations:
+      required: true

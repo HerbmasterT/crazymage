@@ -59,3 +59,39 @@ content:
             label: 投稿编号
             type: number
             hidden: true
+
+  - name: tasks
+    label: 任务
+    type: file
+    path: data/tasks.json
+    fields:
+      - name: tasks
+        label: 任务条目
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{title}"
+        fields:
+          - name: id
+            label: 任务编号
+            type: uuid
+            options:
+              generate: false
+          - name: title
+            label: 标题
+            type: string
+            required: true
+          - name: text
+            label: 任务内容
+            type: text
+            required: true
+          - name: status
+            label: 状态
+            type: select
+            default: pending
+            required: true
+            options:
+              values:
+                - { value: pending, label: 待完成 }
+                - { value: done, label: 已完成 }
