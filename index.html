@@ -7,10 +7,10 @@
   <meta name="description" content="翻阅《旅团图志》的八职业角色设定、场景插画与冒险日志，查看旅团任务。">
   <title>旅团图志 · 冒险小队</title>
   <link rel="icon" href="compass.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=task-preview">
   <script defer src="content.js"></script>
   <script defer src="collections.js"></script>
-  <script defer src="tasks.js"></script>
+  <script defer src="tasks.js?v=task-preview"></script>
   <script defer src="archive.js"></script>
 </head>
 <body>
@@ -100,9 +100,9 @@
       <div id="task-list" role="region" aria-label="任务列表"></div>
       <template id="task-card-template">
         <article class="task-card">
-          <header><h2></h2><span class="task-badge"></span></header>
+          <h2><button class="task-disclosure" type="button" aria-expanded="false"><span class="task-title"></span></button></h2>
           <p class="task-body"></p>
-          <div class="task-actions"><a class="task-toggle"></a><a class="task-delete">删除任务</a></div>
+          <div class="task-actions" hidden><span class="task-badge"></span><a class="task-toggle"></a><a class="task-delete">删除任务</a></div>
         </article>
       </template>
     </section>

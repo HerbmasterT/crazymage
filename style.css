@@ -87,13 +87,18 @@ nav a:hover { color: #8d6730; }
 .task-search input { min-width: 0; width: 100%; padding: 9px 0; font-size: 14px; color: var(--ink); background: transparent; border: 0; }
 .task-search input:focus-visible { outline: none; }
 #task-list { display: grid; gap: 15px; }
-.task-card { min-width: 0; padding: 20px clamp(16px, 2.5vw, 32px); border: 1px solid var(--line); border-inline-start: 4px solid #af8e54; border-radius: 3px; background: #fbf8ef; }
+.task-card { position: relative; min-width: 0; padding: 17px clamp(16px, 2.5vw, 32px); border: 1px solid var(--line); border-inline-start: 4px solid #af8e54; border-radius: 3px; background: #fbf8ef; }
 .task-card[data-status="done"] { border-inline-start-color: #748b70; }
-.task-card header { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; }
 .task-card h2 { margin: 0; overflow-wrap: anywhere; font: 600 24px/1.4 var(--serif); letter-spacing: .04em; }
+.task-disclosure { display: flex; justify-content: space-between; align-items: center; gap: 16px; width: 100%; padding: 0; text-align: start; font: inherit; letter-spacing: inherit; color: inherit; background: transparent; border: 0; }
+.task-disclosure::after { content: ""; flex: none; width: 8px; height: 8px; margin-inline-end: 4px; border: solid var(--brass); border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
+.task-disclosure[aria-expanded="true"]::after { transform: rotate(225deg); }
+.task-disclosure[aria-expanded="false"]::before { content: ""; position: absolute; inset: 0; }
+.task-card mark { color: #302706; background: #f5d57c; }
 .task-badge { flex: none; margin-top: 3px; padding: 2px 9px; border-radius: 2px; font-size: 12px; color: #735523; background: #eee2c6; }
 .task-card[data-status="done"] .task-badge { background: #e1e8d9; color: #365642; }
 .task-body { margin: 11px 0 15px; font-size: 15px; line-height: 1.85; white-space: pre-wrap; overflow-wrap: anywhere; }
+.task-card[data-expanded="false"] .task-body { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; margin-bottom: 0; }
 .task-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; border-top: 1px solid #e3ddca; padding-top: 7px; }
 .task-actions a, .task-empty button, #task-status button { font: 13px/1.6 var(--sans); padding-block: 6px; text-underline-offset: .18em; }
 .task-toggle { font-weight: 600; }
