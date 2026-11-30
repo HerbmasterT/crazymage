@@ -1,11 +1,10 @@
 name: 发布冒险日志
 description: 将一篇新的冒险记录追加到《旅团图志》。
-title: "[日志] "
 body:
   - type: markdown
     attributes:
       value: |
-        在上方的「[日志]」后输入本篇标题。提交后，正文将自动写入仓库并公开显示。
+        在标题栏填写本篇日志的标题。提交后，正文将自动写入仓库并公开显示。
   - type: textarea
     id: story
     attributes:

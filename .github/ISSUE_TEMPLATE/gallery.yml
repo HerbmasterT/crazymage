@@ -1,11 +1,10 @@
 name: 发布图画
 description: 把一幅插画和说明发布到《旅团图志》画廊。
-title: "[画廊] "
 body:
   - type: markdown
     attributes:
       value: |
-        在上方的「[画廊]」后输入作品标题。提交后，系统会自动将图画写入仓库并更新公开网站。
+        在标题栏填写作品名。提交后，系统会自动将图画写入仓库并更新公开网站。
   - type: textarea
     id: art
     attributes:

@@ -78,22 +78,19 @@ def convert_image(data):
 
 
 def parse_form(issue):
-    prefix, title = issue["title"].split("]", 1)
-    title = title.strip()
+    title = re.sub(r"^\[(?:日志|画廊)\]\s*", "", issue["title"].strip()).strip()
     if not 1 <= len(title) <= 100:
-        raise InvalidSubmission("请在标题前缀后填写 1 至 100 字的标题。")
+        raise InvalidSubmission("请填写 1 至 100 字的标题。")
     body = (issue.get("body") or "").replace("\r\n", "\n").strip()
-    if prefix == "[日志":
-        heading = "### 日志正文\n"
-        if not body.startswith(heading):
-            raise InvalidSubmission("请使用日志投稿表单。")
+    heading = "### 日志正文\n"
+    if body.startswith(heading):
         text = body[len(heading):].strip()
         if not text or text == "_No response_" or len(text) > 20_000:
             raise InvalidSubmission("日志正文需填写 1 至 20000 字。")
         return "journal", {"title": title, "text": text}, None
 
-    if prefix != "[画廊" or not body.startswith("### 图画附件\n"):
-        raise InvalidSubmission("请使用画廊投稿表单。")
+    if not body.startswith("### 图画附件\n"):
+        raise InvalidSubmission("请使用日志或画廊投稿表单。")
     attachment, _, caption = body.partition("\n### 图画说明\n")
     matches = ATTACHMENT.findall(attachment)
     if len(set(matches)) != 1:

@@ -2,10 +2,46 @@ name: 公开投稿
 "on":
   issues:
     types: [opened]
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/publish-submission.yml
+      - .github/scripts/publish_submission.py
+  workflow_dispatch:
 permissions: {}
 jobs:
+  select-posts:
+    runs-on: ubuntu-24.04
+    permissions:
+      issues: read
+    outputs:
+      posts: ${{ steps.forms.outputs.posts }}
+    steps:
+      - name: 查找表单投稿
+        id: forms
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [[ "$GITHUB_EVENT_NAME" == issues ]]; then
+            jq '[.issue]' "$GITHUB_EVENT_PATH" > "$RUNNER_TEMP/forms.json"
+          else
+            gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/issues?state=open&per_page=100" |
+              jq 'add // []' > "$RUNNER_TEMP/forms.json"
+          fi
+          posts=$(jq -c '[.[] | select(.pull_request == null)
+            | ((.body // "") | split("\n")[0] | rtrimstr("\r")) as $heading
+            | select($heading == "### 日志正文" or $heading == "### 图画附件")
+            | {number, image: ($heading == "### 图画附件")}]
+            | sort_by(.number) | .[:256]' "$RUNNER_TEMP/forms.json")
+          echo "posts=$posts" >> "$GITHUB_OUTPUT"
   publish:
-    if: startsWith(github.event.issue.title, '[画廊]') || startsWith(github.event.issue.title, '[日志]')
+    needs: select-posts
+    if: needs.select-posts.outputs.posts != '[]'
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        post: ${{ fromJSON(needs.select-posts.outputs.posts) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
@@ -13,13 +49,13 @@ jobs:
       issues: write
       pages: write
     env:
-      ISSUE_NUMBER: ${{ github.event.issue.number }}
+      ISSUE_NUMBER: ${{ matrix.post.number }}
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           ref: main
       - name: 准备图片解码器
-        if: startsWith(github.event.issue.title, '[画廊]')
+        if: matrix.post.image
         run: |
           if ! /usr/bin/python3 -c 'from PIL import Image, ImageOps'; then
             sudo apt-get update -qq
@@ -27,7 +63,15 @@ jobs:
           fi
       - name: 校验并提交投稿
         id: entry
-        run: /usr/bin/python3 .github/scripts/publish_submission.py
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [[ "$GITHUB_EVENT_NAME" != issues ]]; then
+            gh api "repos/$GITHUB_REPOSITORY/issues/$ISSUE_NUMBER" --jq '{issue: .}' > "$RUNNER_TEMP/form.json"
+            export GITHUB_EVENT_PATH="$RUNNER_TEMP/form.json"
+          fi
+          unset GH_TOKEN
+          /usr/bin/python3 .github/scripts/publish_submission.py
       - name: 通知投稿人检查输入
         if: steps.entry.outputs.result == 'invalid'
         env:
