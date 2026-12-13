@@ -1,3 +1,10 @@
 {
-  "items": []
+  "items": [
+    {
+      "title": "石角后的神谕",
+      "caption": "",
+      "src": "assets/uploads/issue-4.webp",
+      "issue": 4
+    }
+  ]
 }
